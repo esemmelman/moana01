@@ -10,7 +10,8 @@ main{display:grid;grid-template-columns:min(81dvh,47vw) 1fr max(10em,12vw);gap:1
 section,aside{min-height:0;overflow:auto}
 #grid{display:grid;grid-template-columns:repeat(19,1fr);grid-template-rows:repeat(19,1fr);gap:2px;aspect-ratio:1;background:repeating-radial-gradient(circle at 0 100%,transparent 0 17px,#ffffff08 18px 19px),linear-gradient(135deg,#095160,#087878);padding:1%;border-radius:12px;container-type:inline-size}
 #grid button{background:#fffdf6;position:relative;padding:0.24em 0 0 .14em;font:bold 3.25cqw Arial;border-radius:2px}
-#grid sup{position:absolute;left:4%;top:1%;font: bold 1.68cqw Arial}
+#grid sup{position:absolute;left:3%;top:2%;font:900 2.15cqw/1 "Arial Black",Arial,sans-serif;letter-spacing:-.055em;-webkit-text-stroke:.035em}
+#grid button:has(sup:not(:empty)){display:flex;align-items:end;justify-content:end;padding:0 .17cqw .04cqw 0;font-size:2.65cqw;line-height:1}
 #grid .bad,.bad{background:#ffc0ab}
 footer{font-weight:700;min-height:5vh;font-size:.92em}
 h2{font:bold 1.42em Georgia;margin:0 0 .35em;color:#096762;border-bottom:2px solid #dbcda9;padding-bottom:.2em}
