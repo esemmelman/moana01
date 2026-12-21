@@ -11,7 +11,7 @@ section,aside{min-height:0;overflow:auto}
 #grid{display:grid;grid-template-columns:repeat(19,1fr);grid-template-rows:repeat(19,1fr);gap:2px;aspect-ratio:1;background:repeating-radial-gradient(circle at 0 100%,transparent 0 17px,#ffffff08 18px 19px),linear-gradient(135deg,#095160,#087878);padding:1%;border-radius:12px;container-type:inline-size}
 #grid button{background:#fffdf6;position:relative;padding:0.24em 0 0 .14em;font:bold 3.25cqw Arial;border-radius:2px}
 #grid sup{position:absolute;left:4%;top:1%;font: bold 1.68cqw Arial}
-#grid .lit,.lit{background:#ffe1a4}#grid .bad,.bad{background:#ffc0ab}
+#grid .bad,.bad{background:#ffc0ab}
 footer{font-weight:700;min-height:5vh;font-size:.92em}
 h2{font:bold 1.42em Georgia;margin:0 0 .35em;color:#096762;border-bottom:2px solid #dbcda9;padding-bottom:.2em}
 #clues{display:grid;grid-template-columns:1fr 1fr;gap:1vw}
@@ -63,15 +63,15 @@ function draw(note){
  $('count').textContent=total+' / '+entries.length
  for(let e of entries){
  e.word.className=selected===e.w?'chosen':Object.values(placed).includes(e.w)?'done':''
- e.b.className='clue '+(checked&&placed[e.id]&&placed[e.id]!==e.w?'bad':selected&&selected.length===e.w.length?'lit':placed[e.id]?'done':'')
+ e.b.className='clue '+(checked&&placed[e.id]&&placed[e.id]!==e.w?'bad':placed[e.id]?'done':'')
  }
  for(let {b,n,list} of cells)if(b){
  let letters=[...new Set(list.map(([e,k])=>placed[e.id]?.[k]).filter(Boolean))]
  let bad=letters.length>1;if(bad)conflict=true
  b.innerHTML='<sup>'+n+'</sup>'+(bad?'×':letters.join(''))
- b.className=bad||checked&&list.some(([e])=>placed[e.id]&&placed[e.id]!==e.w)?'bad':list.some(([e])=>selected.length===e.w.length)?'lit':''
+ b.className=bad||checked&&list.some(([e])=>placed[e.id]&&placed[e.id]!==e.w)?'bad':''
  }
- $('msg').textContent=note||(selected?selected+' · Click a highlighted square or clue.':correct===entries.length?'Solved! All 22 answers are correct.':checked?correct+' correct · '+(total-correct)+' misplaced · '+(22-total)+' open':conflict?'× marks a clash. Select an answer again to move it.':'Choose an answer, then click a square or clue to place it.')
+ $('msg').textContent=note||(selected?selected+' · Click a square or clue to place it.':correct===entries.length?'Solved! All 22 answers are correct.':checked?correct+' correct · '+(total-correct)+' misplaced · '+(22-total)+' open':conflict?'× marks a clash. Select an answer again to move it.':'Choose an answer, then click a square or clue to place it.')
 }
 $('check').onclick=()=>{checked=true;selected='';draw()}
 $('undo').onclick=()=>{placed=historyStack.pop()||placed;checked=false;selected='';draw()}
