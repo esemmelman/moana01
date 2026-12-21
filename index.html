@@ -1,0 +1,80 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Moana | Expert Crossword</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf5e8;color:#0b3942;font:clamp(14px,1.65vh,21px)/1.3 system-ui}
+header,footer,.row{display:flex;align-items:center;gap:1em;justify-content:space-between}
+header{padding:0 2vw;height:10dvh;min-height:68px;background:#073742;color:white;border-bottom:5px solid #edab58}
+h1{font: bold clamp(27px,5vh,72px) Georgia;letter-spacing:.06em;margin:0}small{color:#ffca83;font:bold .8em system-ui;letter-spacing:.17em}
+button{cursor:pointer;font:inherit;color:inherit;background:none;border:0;border-radius:6px;padding:.35em .65em}
+header button{border:1px solid #81a9a8}button:hover{box-shadow:inset 0 0 0 2px #de8839}
+main{display:grid;grid-template-columns:min(81dvh,47vw) 1fr max(12em,14vw);gap:1.4vw;padding:2dvh 1.6vw;height:90dvh}
+section,aside{min-height:0;overflow:auto}
+#grid{display:grid;grid-template-columns:repeat(19,1fr);grid-template-rows:repeat(19,1fr);gap:2px;aspect-ratio:1;background:repeating-radial-gradient(circle at 0 100%,transparent 0 17px,#ffffff08 18px 19px),linear-gradient(135deg,#095160,#087878);padding:1%;border-radius:12px;container-type:inline-size}
+#grid button{background:#fffdf6;position:relative;padding:0;font:bold 2.9cqw Arial;border-radius:2px}
+#grid sup{position:absolute;left:4%;top:1%;font: bold 1.45cqw Arial}
+#grid .lit,.lit{background:#ffe1a4}#grid .bad,.bad{background:#ffc0ab}
+footer{font-weight:600;min-height:5vh;font-size:.92em}
+h2{font:bold 1.42em Georgia;margin:0 0 .35em;color:#096762;border-bottom:2px solid #dbcda9;padding-bottom:.2em}
+#clues{display:grid;grid-template-columns:1fr 1fr;gap:1vw}
+.clue{display:flex;width:100%;text-align:left;gap:.4em;padding:.38em .15em;border-bottom:1px solid #e2dcca;border-radius:0}
+b{color:#a44321;min-width:1.5em}i{font-style:normal;opacity:.7}
+aside{display:flex;flex-direction:column}
+#bank{display:grid;flex:1;gap:3px;grid-template-rows:repeat(22,1fr)}
+#bank button{background:#fffefa;border:1px solid #ded7bc;text-align:left;font-weight:650;letter-spacing:.065em;font-size:.94em;padding:.2em .7em}
+.done{opacity:.55;text-decoration:line-through}
+#bank .chosen,#check{background:#fbb768;color:#103943;opacity:1;text-decoration:none}
+@media(max-aspect-ratio: 3/2){main{grid-template-columns:1fr 13em;height:auto}aside{grid-column:2;grid-row:1}#clues{grid-column:1/-1}#bank button{min-height:31px}}
+@media(max-width:700px){header{height:auto;flex-wrap:wrap;padding:10px;gap:6px}main{display:block;padding:10px}article{position:sticky;top:0;background:#faf5e8;z-index:1}#grid{max-width:60dvh;margin:auto;gap:1px}#clues{display:block}main>div{display:contents}main{display:flex;flex-direction:column}aside{order:1}#clues{order:2}footer{min-height:42px}}
+</style>
+<header><div class=row><h1>MOANA</h1><small>EXPERT CROSSWORD · 2016</small></div><div class=row><span id=count></span><button id=undo>Undo</button><button id=reset>Reset</button><button id=check>Check puzzle</button></div></header>
+<main><article><div id=grid></div><footer id=msg aria-live=polite></footer></article><section id=clues><div id=a><h2>Across</h2></div><div id=d><h2>Down</h2></div></section><aside><h2>Answers</h2><div id=bank></div></aside></main>
+<script>
+const entries=[{"w":"MOTUNUI","x":2,"y":0,"d":1,"c":"Island whose succession ceremony takes place on a summit"},{"w":"ALGAE","x":6,"y":1,"d":1,"c":"Bioluminescent coating on Moana’s decoy for Tamatoa"},{"w":"TATTOO","x":11,"y":1,"d":1,"c":"Tala jokes she chose the wrong one if reincarnation goes awry"},{"w":"TURTLE","x":2,"y":2,"d":0,"c":"Hatchling sheltered under a leaf before the ocean parts"},{"w":"REEF","x":13,"y":2,"d":0,"c":"Boundary tied to the death of Tui’s childhood friend"},{"w":"FISHHOOK","x":16,"y":2,"d":1,"c":"Divine gift that cracks when it blocks a fiery strike"},{"w":"SHARK","x":4,"y":4,"d":0,"c":"Animal whose head appears on human shoulders during a failed transformation"},{"w":"KAKAMORA","x":8,"y":4,"d":1,"c":"Armored raiders who mistake a rooster for cargo after he swallows a prize"},{"w":"WAYFINDING","x":14,"y":4,"d":1,"c":"Art Maui describes as knowing where you are by knowing where you’ve been"},{"w":"AUTOGRAPH","x":8,"y":5,"d":0,"c":"What Maui assumes his visitor wants, then signs on her oar"},{"w":"THOUSAND","x":3,"y":7,"d":0,"c":"Years the stolen heart spends lost at sea"},{"w":"DRUM","x":10,"y":7,"d":1,"c":"Instrument whose beat brings an ancestral fleet to life"},{"w":"PRINCESS","x":18,"y":8,"d":1,"c":"Title Maui deduces from a dress and an animal sidekick"},{"w":"COCONUT","x":5,"y":9,"d":0,"c":"Fruit whose origins Maui traces to a buried head"},{"w":"BARNACLE","x":4,"y":10,"d":1,"c":"Tamatoa’s description of his younger, less glamorous self"},{"w":"LALOTAI","x":3,"y":11,"d":0,"c":"Realm where a shiny collector uses his own shell as bait"},{"w":"CHICKEN","x":12,"y":11,"d":0,"c":"Insult Moana claims she aimed at the other passenger"},{"w":"CAVERN","x":8,"y":13,"d":1,"c":"Underground chamber where a fleet waits behind a waterfall"},{"w":"BOATSNACK","x":2,"y":14,"d":0,"c":"Maui’s two-word assessment of the feathered stowaway"},{"w":"SHELL","x":0,"y":16,"d":0,"c":"What breaks the pattern in a stack left by generations of chiefs"},{"w":"EEL","x":8,"y":16,"d":0,"c":"Creature whose guts Maui credits with sprouting a tree"},{"w":"STONE","x":5,"y":18,"d":0,"c":"What a villager catches Heihei trying to eat early in the film"}]
+const $=id=>document.getElementById(id),cells=[],historyStack=[],key='moana-v1'
+let selected='',checked=false,placed=JSON.parse(localStorage.getItem(key)||'{}'),num=0
+function btn(parent,label,fn){let b=document.createElement('button');b.textContent=label;b.onclick=fn;parent.append(b);return b}
+for(let i=0;i<361;i++)cells.push({list:[],i})
+entries.forEach((e,j)=>{
+ e.id=j;e.start=e.y*19+e.x;e.n=e.start===entries[j-1]?.start?num:++num;e.label=e.n+(e.d?' Down':' Across')
+ for(let k=0;k<e.w.length;k++)cells[e.start+k*(e.d?19:1)].list.push([e,k])
+ e.b=btn($(e.d?'d':'a'),'',()=>choose([e]))
+ e.b.className='clue';e.b.innerHTML='<b>'+e.n+'</b><span>'+e.c+' <i>('+e.w.length+')</i></span>'
+})
+for(let cell of cells){
+ let es=cell.list.map(pair=>pair[0])
+ if(!es.length){$('grid').append(document.createElement('div'));continue}
+ cell.b=btn($('grid'),'',()=>choose(es));cell.b.title=es.map(e=>e.label).join(' / ')
+ cell.n=es.find(e=>e.start===cell.i)?.n||''
+}
+for(let e of [...entries].sort((a,b)=>a.w.localeCompare(b.w))){
+ e.word=btn($('bank'),e.w==='BOATSNACK'?'BOAT SNACK':e.w,()=>{selected=selected===e.w?'':e.w;draw()})
+}
+function choose(es){
+ if(!selected){draw(es.map(e=>e.label+' ('+e.w.length+')').join(' / ')+' — Choose an answer first.');return}
+ let fits=es.filter(e=>e.w.length===selected.length)
+ if(!fits.length){draw('Length mismatch. This square takes '+es.map(e=>e.w.length).join(' or ')+' letters.');return}
+ if(fits.length>1){draw('Choose a direction');fits.forEach(e=>btn($('msg'),e.label,()=>choose([e])));return}
+ let e=fits[0];save();for(let id in placed)if(placed[id]===selected)delete placed[id]
+ placed[e.id]=selected;selected='';checked=false;draw()
+}
+function save(){historyStack.push({...placed})}
+function draw(note){
+ localStorage.setItem(key,JSON.stringify(placed))
+ let total=Object.keys(placed).length,correct=entries.filter(e=>placed[e.id]===e.w).length,conflict=false
+ $('count').textContent=total+' / '+entries.length
+ for(let e of entries){
+ e.word.className=selected===e.w?'chosen':Object.values(placed).includes(e.w)?'done':''
+ e.b.className='clue '+(checked&&placed[e.id]&&placed[e.id]!==e.w?'bad':selected&&selected.length===e.w.length?'lit':placed[e.id]?'done':'')
+ }
+ for(let {b,n,list} of cells)if(b){
+ let letters=[...new Set(list.map(([e,k])=>placed[e.id]?.[k]).filter(Boolean))]
+ let bad=letters.length>1;if(bad)conflict=true
+ b.innerHTML='<sup>'+n+'</sup>'+(bad?'×':letters.join(''))
+ b.className=bad||checked&&list.some(([e])=>placed[e.id]&&placed[e.id]!==e.w)?'bad':list.some(([e])=>selected.length===e.w.length)?'lit':''
+ }
+ $('msg').textContent=note||(selected?selected+' · Click a highlighted square or clue.':correct===entries.length?'Solved! All 22 answers are correct.':checked?correct+' correct · '+(total-correct)+' misplaced · '+(22-total)+' open':conflict?'× marks a clash. Select an answer again to move it.':'Choose an answer, then click a square or clue to place it.')
+}
+$('check').onclick=()=>{checked=true;selected='';draw()}
+$('undo').onclick=()=>{placed=historyStack.pop()||placed;checked=false;selected='';draw()}
+$('reset').onclick=()=>{if(confirm('Clear all answers?')){save();placed={};checked=false;selected='';draw()}}
+draw()
+</script></html>
